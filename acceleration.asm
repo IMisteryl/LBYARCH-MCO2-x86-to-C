@@ -14,9 +14,6 @@ compute_acceleration:
     mov ecx, ecx
     cmp rcx, 0
     jle done
-    
-    mov r9, 0
-    mov r10, 0
 
 car: 
     movsd xmm0, [rdx] ; Vi
@@ -31,7 +28,7 @@ car:
     cvtsd2si eax, xmm1 ; double -> int (roud to nearest)
     mov [r8], eax ; result
     
-    add r9, 24 ; next row
+    add rdx, 24 ; next row
     add r8, 4 ; next int
     loop car
     
