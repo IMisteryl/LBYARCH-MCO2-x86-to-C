@@ -4,21 +4,25 @@
 
 #include <windows.h>
 
-extern double compute_acceleration(double V_final, double V_initial, double time);
+extern void compute_acceleration(int Y, const double *matrix, int *out);
 
 int main() {
     double V_final, V_initial, time, acceleration;
+    int Y;
+    printf("Enter number of cars:");
+    scanf("%d", &Y);
+    double *matrix = (double *)malloc(Y * sizeof(double));
+    int *out = malloc(Y * sizeof(int));
 
-    printf("Enter final velocity (m/s): ");
-    scanf("%lf", &V_final);
-    printf("Enter initial velocity (m/s): ");
-    scanf("%lf", &V_initial);
-    printf("Enter time (s): ");
-    scanf("%lf", &time);
+    printf("Enter Vi, Vf, and time for each car:\n");
+    for (int i = 0; i < Y; i++)
+        scanf("%lf %lf %lf", &matrix[i], &matrix[i + Y], &matrix[i + 2 * Y]);
 
-    acceleration = compute_acceleration(V_final, V_initial, time);
+    compute_acceleration(Y, matrix, out);
 
-    printf("The acceleration is: %.2f m/s^2\n", acceleration);
+    printf("\nAcceleration for each car:\n");
+    for (int i = 0; i < Y; i++)
+        printf("Car %d: %.2f m/s^2\n", i + 1, (double)out[i]);
 
     return 0;
 }
