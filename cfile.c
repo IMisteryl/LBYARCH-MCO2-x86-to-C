@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+#include <windows.h>
 
 extern double compute_acceleration(double V_final, double V_initial, double time);
 
