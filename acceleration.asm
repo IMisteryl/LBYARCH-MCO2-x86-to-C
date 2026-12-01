@@ -20,9 +20,8 @@ car:
     movsd xmm1, [rdx + 8] ; Vf
     movsd xmm2, [rdx + 16] ; time
     
-    divsd xmm0, [kmh_per_ms] ; Vi to m/s
-    divsd xmm1, [kmh_per_ms] ; Vf to m/s
     subsd xmm1, xmm0 ; Vf - Vi
+    divsd xmm1, [kmh_per_ms] ; Vf to m/s
     divsd xmm1, xmm2 ; a = (Vf - Vi) / t
     
     cvtsd2si eax, xmm1 ; double -> int (roud to nearest)
@@ -30,7 +29,8 @@ car:
     
     add rdx, 24 ; next row
     add r8, 4 ; next int
-    loop car
+    dec rcx
+    jnz car
     
 done:
     ret
