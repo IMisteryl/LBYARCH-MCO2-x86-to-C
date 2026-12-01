@@ -1,3 +1,7 @@
+// Names:
+// Calvara, John Michael J.
+// Quijano, Andrei Gabriel A.
+//
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
