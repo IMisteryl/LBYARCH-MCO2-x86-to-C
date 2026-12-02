@@ -83,7 +83,6 @@ The C code contains a reference implementation of the same formula (`compute_acc
  
 **Test setup:** the assembly function was timed alone, for Y = 10, 100, 1000, and 10000, using randomly generated inputs (Vi: 0–100 km/h, Vf: 0–250 km/h, time: 1–30 s). Each size was run **30 times** and the average was taken, using the Windows `QueryPerformanceCounter` timer. The C reference function was timed the same way for comparison.
  
-> Machine: *(fill in: CPU model, RAM, OS)* · Compiler: GCC (MinGW-64), no optimization flags (`gcc cfile.c acceleration.obj`)
  
 | Y (cars) | ASM avg (µs) | C avg (µs) | ASM speedup |
 |---:|---:|---:|---:|
