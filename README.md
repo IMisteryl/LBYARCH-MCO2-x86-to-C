@@ -3,6 +3,7 @@
 **Group members**
 - Calvara, John Michael J.
 - Quijano, Andrei Gabriel A.
+
 A program that computes the acceleration of Y cars from a Y × 3 matrix of double-precision values (Initial Velocity in km/h, Final Velocity in km/h, Time in seconds). The acceleration of each car is returned as an integer in m/s².
  
 - **C** collects the input, allocates memory, calls the assembly function, checks correctness, times the function, and prints the output.
